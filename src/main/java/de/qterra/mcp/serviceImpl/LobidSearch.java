@@ -31,14 +31,13 @@ public class LobidSearch {
   @McpTool(description = "Query lobid.org for title")
   public String getTitleResults(@McpToolParam(description = "Title or title keyword") String title) {
 	  String titleQuery = URLEncoder.encode(title, StandardCharsets.UTF_8);
-	  String result = this.restClient.get().uri("/resources/search?q=title%3" + titleQuery).retrieve().toString();	  
+	  String result = this.restClient.get().uri("/resources" + titleQuery).retrieve().toString();	  
 	  return result;
   }
   
   @McpTool(description = "List available query fields")
   public String listFields() {
-	  String titleQuery = URLEncoder.encode(title, StandardCharsets.UTF_8);
-	  String result = this.restClient.get().uri("/resources/search?q=title%3" + titleQuery).retrieve().toString();	  
+	  String result = this.restClient.get().uri(";	  
 	  return result;
   }
 
